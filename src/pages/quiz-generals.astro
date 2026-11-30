@@ -2,11 +2,17 @@
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import PlayButton from "../components/PlayButton.astro";
+import TelefonoJuego from "../components/TelefonoJuego.astro";
+import PantallaTelefono from "../components/PantallaTelefono.astro";
+import Tropas from "../components/Tropas.astro";
 import { site, quizGenerals as qg } from "../data/site";
 import { url } from "../lib";
 import portada from "../assets/qg-portada.png";
-import cap1 from "../assets/qg-captura1.jpg";
-import cap2 from "../assets/qg-captura2.jpg";
+import entrenar from "../assets/qg-entrenar.jpg";
+import ciudad from "../assets/qg-ciudad.jpg";
+import batalla from "../assets/qg-batalla.jpg";
+import valle from "../assets/qg-valle.jpg";
+import asalto from "../assets/qg-asalto.jpg";
 
 const faq = [
   { q: "¿Cuánto cuesta?", a: "El juego base es gratis e incluye Inglés, Matemáticas e Historia de México. El contenido adicional se compra una sola vez, sin suscripciones." },
@@ -23,11 +29,14 @@ const faq = [
   </section>
 
   <section class="section intro">
-    <div class="wrap">
-      <p class="eyebrow">Un juego de Estudio Zimapanio</p>
-      <h1>Quiz Generals</h1>
-      <p class="lead">{qg.summary}</p>
-      <div class="cta"><PlayButton /></div>
+    <div class="wrap grid cols-2 intro-grid">
+      <div>
+        <p class="eyebrow">Un juego de Estudio Zimapanio</p>
+        <h1>Quiz Generals</h1>
+        <p class="lead">{qg.summary}</p>
+        <div class="cta"><PlayButton /></div>
+      </div>
+      <TelefonoJuego />
     </div>
   </section>
 
@@ -45,10 +54,24 @@ const faq = [
     <div class="wrap">
       <p class="eyebrow">En acción</p>
       <h2>Así se ve</h2>
-      <div class="grid cols-2 shots">
-        <figure class="card"><Image src={cap1} alt="Elefantes de guerra y catapultas asaltan una muralla" width={440} format="webp" /></figure>
-        <figure class="card"><Image src={cap2} alt="Una fortaleza amurallada con torres, tropas y edificios" width={540} format="webp" /></figure>
+      <div class="grid cols-3 pantallas">
+        <PantallaTelefono src={entrenar} titulo="Responde para reclutar" texto="Elige materia y dificultad. Cada acierto entrena una tropa; el reloj da más tiempo a las preguntas largas." alt="Pregunta de Historia de México en la pantalla de Entrenar: «Los Niños Héroes defendieron Chapultepec contra Francia», verdadero o falso" />
+        <PantallaTelefono src={ciudad} titulo="Construye tu ciudad" texto="Cada instituto que subes de nivel abre tropas más fuertes. Levanta murallas, fosos y torres." alt="La ciudad del jugador: institutos de cada materia dentro de una muralla, en un valle con río y cascada" />
+        <PantallaTelefono src={batalla} titulo="Conquista en dos fases" texto="Primero vences al ejército rival en campo abierto; las tropas en pie asaltan la ciudad." alt="Batalla: tropas con casaca roja, drones y un guerrero águila atacan una ciudad rodeada de fosos" />
       </div>
+      <div class="grid cols-2 amplias">
+        <figure class="card"><Image src={valle} alt="Una ciudad de institutos amurallada en un valle verde, junto a un río con cascada" widths={[600, 1000, 1384]} sizes="(min-width: 1120px) 540px, 100vw" format="webp" quality={82} /><figcaption class="muted">Tu ciudad, en su valle.</figcaption></figure>
+        <figure class="card"><Image src={asalto} alt="Asalto a una ciudad del nivel 14: redcoats, drones y un guerrero águila frente a la muralla y el foso" widths={[600, 1000, 1440]} sizes="(min-width: 1120px) 540px, 100vw" format="webp" quality={82} /><figcaption class="muted">Asalto a una ciudad del nivel 14.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Tropas</p>
+      <h2>33 tropas, 11 materias</h2>
+      <p class="lead">Tanques, tiradores, artillería, controladores, asaltantes y zapadores. Estas tres ya caminan con su animación nueva.</p>
+      <Tropas />
     </div>
   </section>
 
@@ -96,6 +119,12 @@ const faq = [
   .cover { width: 100%; height: clamp(220px, 42vw, 560px); object-fit: cover; object-position: center 35%; }
   .shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, var(--bg)); }
   .intro { padding-top: 0; margin-top: -3rem; position: relative; }
+  .intro-grid { align-items: center; gap: 2.5rem; }
+  .pantallas { margin-top: 2.5rem; }
+  .amplias { margin-top: 3.5rem; }
+  .amplias figure { margin: 0; }
+  .amplias img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .amplias figcaption { padding: 0.8rem 1.1rem; font-size: 0.95rem; }
   .tight { padding-top: 0; }
   .cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem; }
   .fact { padding: 1.4rem; }

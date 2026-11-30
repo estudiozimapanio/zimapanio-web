@@ -1,0 +1,163 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import PlayButton from "../components/PlayButton.astro";
+import { site, quizGenerals as qg } from "../data/site";
+import { url } from "../lib";
+import banner from "../assets/banner.png";
+import proposito from "../assets/juegos-con-proposito.png";
+import aprende from "../assets/aprende.png";
+import descubre from "../assets/descubre.png";
+import portada from "../assets/qg-portada.png";
+import cap1 from "../assets/qg-captura1.jpg";
+import cap2 from "../assets/qg-captura2.jpg";
+import valores from "../assets/valores.png";
+---
+<Base>
+  <!-- HERO -->
+  <section class="hero">
+    <Image class="hero-img" src={banner} alt="Estudio Zimapanio: un mago observa una ciudadela flotante bajo una luna enorme" widths={[800, 1200, 1667]} sizes="100vw" loading="eager" fetchpriority="high" format="webp" quality={85} />
+    <div class="hero-fade"></div>
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Estudio mexicano de videojuegos</p>
+      <h1>Juegos que entretienen de verdad</h1>
+      <p class="lead">y dejan al jugador mejor de como lo encontraron.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href={url("/quiz-generals")}>Conoce Quiz Generals</a>
+        <PlayButton />
+      </div>
+    </div>
+  </section>
+
+  <!-- QUÉ HACEMOS -->
+  <section class="section" id="estudio">
+    <div class="wrap">
+      <p class="eyebrow">Quiénes somos</p>
+      <h2>Videojuegos con propósito</h2>
+      <p class="lead">Creemos que jugando se aprende mejor. Diseñamos juegos reales, con desafío y diversión auténtica, donde aprender es consecuencia de jugar bien y no un requisito aburrido.</p>
+      <Image class="manifesto" src={proposito} alt="Hacemos videojuegos que entretienen de verdad y dejan al jugador mejor de como lo encontraron." width={835} format="webp" />
+      <div class="grid cols-2 pillars">
+        <article class="card pillar">
+          <Image src={aprende} alt="Un libro abierto bajo un átomo luminoso" width={560} format="webp" />
+          <div class="body">
+            <h3>Aprende</h3>
+            <p class="muted">Conocimiento escolar convertido en mecánicas de juego: dominar una materia te da ventaja real dentro del juego.</p>
+          </div>
+        </article>
+        <article class="card pillar">
+          <Image src={descubre} alt="Planetas y una nave en un cielo estrellado" width={560} format="webp" />
+          <div class="body">
+            <h3>Descubre</h3>
+            <p class="muted">Mundos para explorar, preguntar y probar ideas. La curiosidad es la brújula de todo lo que hacemos.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ GENERALS -->
+  <section class="section alt" id="quiz-generals">
+    <div class="wrap">
+      <div class="grid cols-2 feature">
+        <a href={url("/quiz-generals")} class="art card" aria-label="Ver Quiz Generals">
+          <Image src={portada} alt="Portada de Quiz Generals: una fortaleza sobre las nubes con estandartes de ciencia, lectura, matemáticas y astronomía" widths={[600, 900, 1200]} sizes="(min-width: 900px) 560px, 100vw" format="webp" />
+        </a>
+        <div>
+          <p class="eyebrow">Nuestro primer juego</p>
+          <h2>Quiz Generals</h2>
+          <p class="lead">{qg.summary}</p>
+          <ul class="chips">
+            {qg.subjectsFree.map((s) => <li class="chip">{s}</li>)}
+          </ul>
+          <ul class="chips">
+            <li class="chip alt">Sin anuncios</li>
+            <li class="chip alt">Compras únicas</li>
+            <li class="chip alt">Android</li>
+          </ul>
+          <div class="cta">
+            <a class="btn btn-primary" href={url("/quiz-generals")}>Ver el juego</a>
+            <PlayButton />
+          </div>
+        </div>
+      </div>
+      <div class="grid cols-2 shots">
+        <figure class="card"><Image src={cap1} alt="Captura de Quiz Generals: elefantes de guerra y catapultas asaltan una muralla" width={440} format="webp" /></figure>
+        <figure class="card"><Image src={cap2} alt="Captura de Quiz Generals: una fortaleza amurallada con torres y tropas" width={540} format="webp" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALORES -->
+  <section class="section" id="valores">
+    <div class="wrap">
+      <p class="eyebrow center">Nuestros valores</p>
+      <ul class="values-list">
+        <li class="card"><h3>Aprendizaje</h3><p class="muted">Jugando se aprende mejor.</p></li>
+        <li class="card"><h3>Pensamiento crítico</h3><p class="muted">Cuestiona, explora, descubre.</p></li>
+        <li class="card"><h3>Carácter</h3><p class="muted">Supera desafíos, crece.</p></li>
+        <li class="card"><h3>Juegos reales</h3><p class="muted">Diversión auténtica, sin atajos.</p></li>
+      </ul>
+      <Image class="values" src={valores} alt="Nuestros valores: aprendizaje (jugando se aprende mejor), pensamiento crítico (cuestiona, explora, descubre), carácter (supera desafíos, crece) y juegos reales (diversión auténtica, sin atajos)." width={834} format="webp" />
+    </div>
+  </section>
+
+  <!-- ESCUELAS -->
+  <section class="section" id="escuelas">
+    <div class="wrap">
+      <div class="card school">
+        <div>
+          <p class="eyebrow">Para docentes y escuelas</p>
+          <h2>Llévalo a tu salón</h2>
+          <p class="lead">Estamos preparando licencias para grupos y un programa piloto con escuelas. Si das clases y quieres probar Quiz Generals con tu grupo, queremos escucharte.</p>
+        </div>
+        {site.email && <a class="btn btn-primary" href={`mailto:${site.email}?subject=Piloto%20escolar%20Quiz%20Generals`}>Escríbenos</a>}
+      </div>
+    </div>
+  </section>
+
+  {site.email && (
+    <section class="section" id="contacto">
+      <div class="wrap center-block">
+        <p class="eyebrow center">Contacto</p>
+        <h2>Hablemos</h2>
+        <p class="lead">Prensa, colaboraciones, escuelas o simplemente saludar.</p>
+        <a class="btn btn-ghost" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .hero { position: relative; }
+  .hero-img { width: 100%; height: clamp(220px, 38vw, 520px); object-fit: cover; object-position: 14% center; }
+  @media (min-width: 900px) { .hero-img { object-position: 30% center; } }
+  .hero-fade { position: absolute; inset: 0 0 auto 0; height: clamp(220px, 38vw, 520px); background: linear-gradient(180deg, transparent 45%, var(--bg) 100%); pointer-events: none; }
+  .hero-copy { position: relative; margin-top: 1.5rem; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  @media (min-width: 900px) { .hero-copy { margin-top: -2.5rem; } }
+  .values-list { display: none; list-style: none; padding: 0; margin: 0; gap: 1rem; grid-template-columns: 1fr 1fr; }
+  .values-list li { padding: 1rem; }
+  .values-list h3 { font-size: 1rem; color: var(--gold-2); margin-bottom: .3em; }
+  .values-list p { margin: 0; font-size: .95rem; }
+  @media (max-width: 720px) { .values { display: none; } .values-list { display: grid; } }
+  .hero-copy .eyebrow::before { display: none; }
+  .hero-copy .lead { margin-bottom: 1.5rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.5rem; }
+  .hero-copy .cta { justify-content: center; }
+  .alt { background: linear-gradient(180deg, transparent, rgba(125, 99, 214, 0.07), transparent); }
+  .manifesto, .values { margin: 2rem auto; border-radius: 14px; border: 1px solid var(--line); }
+  .pillars { margin-top: 2rem; }
+  .pillar { display: flex; flex-direction: column; }
+  .pillar img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .pillar .body { padding: 1.3rem 1.5rem 1.5rem; }
+  .pillar p { margin: 0; }
+  .feature { align-items: center; gap: 2.5rem; }
+  .art { display: block; }
+  .art img { width: 100%; transition: transform 0.4s ease; }
+  .art:hover img { transform: scale(1.03); }
+  .shots { margin-top: 2.5rem; }
+  .school { padding: clamp(1.5rem, 4vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .school > div { flex: 1 1 360px; }
+  .school .lead { margin: 0; }
+  .center-block { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  @media (prefers-reduced-motion: reduce) { .art img { transition: none; } .art:hover img { transform: none; } }
+</style>

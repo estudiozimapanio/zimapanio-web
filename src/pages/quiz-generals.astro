@@ -1,0 +1,112 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import PlayButton from "../components/PlayButton.astro";
+import { site, quizGenerals as qg } from "../data/site";
+import { url } from "../lib";
+import portada from "../assets/qg-portada.png";
+import cap1 from "../assets/qg-captura1.jpg";
+import cap2 from "../assets/qg-captura2.jpg";
+
+const faq = [
+  { q: "¿Cuánto cuesta?", a: "El juego base es gratis e incluye Inglés, Matemáticas e Historia de México. El contenido adicional se compra una sola vez, sin suscripciones." },
+  { q: "¿Tiene anuncios?", a: "No. Nunca los tendrá." },
+  { q: "¿Necesito crear una cuenta?", a: "No. Las partidas se comparten con códigos, así que puedes jugar con tus amigos o tu grupo sin registrarte." },
+  { q: "¿En qué dispositivos puedo jugarlo?", a: "Primero llegará a Android, a través de Google Play." },
+  { q: "Soy docente, ¿puedo usarlo en mi salón?", a: "Estamos preparando licencias para grupos y un piloto con escuelas." + (site.email ? " Escríbenos y te contamos." : "") },
+];
+---
+<Base title="Quiz Generals" description={qg.summary}>
+  <section class="top">
+    <Image class="cover" src={portada} alt="Portada de Quiz Generals" widths={[800, 1200, 1672]} sizes="100vw" loading="eager" fetchpriority="high" format="webp" quality={85} />
+    <div class="shade"></div>
+  </section>
+
+  <section class="section intro">
+    <div class="wrap">
+      <p class="eyebrow">Un juego de Estudio Zimapanio</p>
+      <h1>Quiz Generals</h1>
+      <p class="lead">{qg.summary}</p>
+      <div class="cta"><PlayButton /></div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="grid cols-4">
+        {qg.facts.map((f) => (
+          <div class="card fact"><h3>{f.title}</h3><p class="muted">{f.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">En acción</p>
+      <h2>Así se ve</h2>
+      <div class="grid cols-2 shots">
+        <figure class="card"><Image src={cap1} alt="Elefantes de guerra y catapultas asaltan una muralla" width={440} format="webp" /></figure>
+        <figure class="card"><Image src={cap2} alt="Una fortaleza amurallada con torres, tropas y edificios" width={540} format="webp" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Materias</p>
+      <h2>Aprende lo que importa</h2>
+      <div class="grid cols-2">
+        <div class="card pad">
+          <h3>Gratis desde el inicio</h3>
+          <ul class="chips">{qg.subjectsFree.map((s) => <li class="chip">{s}</li>)}</ul>
+        </div>
+        <div class="card pad">
+          <h3>Contenido adicional</h3>
+          <ul class="chips">{qg.subjectsMore.map((s) => <li class="chip alt">{s}</li>)}</ul>
+          <p class="muted small">Compras únicas, sin suscripciones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap faq">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2>¿Dudas?</h2>
+      {faq.map((f) => (
+        <details class="card">
+          <summary>{f.q}</summary>
+          <p class="muted">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap closing">
+      <h2>¿Listo para comandar tu ejército?</h2>
+      <div class="cta"><PlayButton /><a class="btn btn-ghost" href={url("/")}>Volver al estudio</a></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .top { position: relative; }
+  .cover { width: 100%; height: clamp(220px, 42vw, 560px); object-fit: cover; object-position: center 35%; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, var(--bg)); }
+  .intro { padding-top: 0; margin-top: -3rem; position: relative; }
+  .tight { padding-top: 0; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem; }
+  .fact { padding: 1.4rem; }
+  .fact h3 { color: var(--gold-2); }
+  .fact p { margin: 0; }
+  .pad { padding: 1.5rem; }
+  .small { font-size: 0.9rem; margin: 0; }
+  .faq { max-width: 800px; }
+  .faq details { margin-bottom: 0.8rem; padding: 0 1.3rem; }
+  .faq summary { cursor: pointer; padding: 1rem 0; font-weight: 700; list-style-position: outside; }
+  .faq details[open] summary { color: var(--gold-2); }
+  .faq details p { margin: 0 0 1.1rem; }
+  .closing { text-align: center; display: flex; flex-direction: column; align-items: center; }
+</style>

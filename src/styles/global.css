@@ -1,0 +1,103 @@
+@import "@fontsource/cinzel/600.css";
+@import "@fontsource/cinzel/700.css";
+@import "@fontsource/lato/400.css";
+@import "@fontsource/lato/700.css";
+
+:root {
+  --bg: #090c1a;
+  --bg-2: #101530;
+  --card: rgba(24, 31, 66, 0.55);
+  --line: rgba(232, 200, 120, 0.22);
+  --txt: #eceaf5;
+  --txt-dim: #aeb2cc;
+  --gold: #e8b64c;
+  --gold-2: #f6d88a;
+  --stone: #9aa384;
+  --moss: #5a6b3f;
+  --violet: #7d63d6;
+  --radius: 18px;
+  --maxw: 1120px;
+  --font-title: "Cinzel", Georgia, serif;
+  --font-body: "Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; color-scheme: dark; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--txt);
+  background: radial-gradient(1200px 600px at 80% -10%, #1b2250 0%, transparent 60%), var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--gold-2); text-underline-offset: 3px; }
+a:hover { color: #fff; }
+h1, h2, h3 { font-family: var(--font-title); line-height: 1.2; letter-spacing: 0.02em; margin: 0 0 0.6em; font-weight: 700; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+h2 { font-size: clamp(1.5rem, 3.2vw, 2.2rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1em; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: min(100% - 2.5rem, var(--maxw)); margin-inline: auto; }
+.section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+.eyebrow {
+  font-family: var(--font-title); font-size: 0.8rem; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.8rem;
+}
+.eyebrow::before, .eyebrow.center::after { content: ""; height: 1px; width: 2.5rem; background: var(--line); }
+.center { text-align: center; justify-content: center; }
+.lead { font-size: 1.2rem; color: var(--txt-dim); max-width: 60ch; }
+.muted { color: var(--txt-dim); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.5rem; border-radius: 999px;
+  font-weight: 700; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-size: 1rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: #231a05; box-shadow: 0 6px 20px rgba(232, 182, 76, 0.3); }
+.btn-primary:hover { color: #231a05; box-shadow: 0 10px 26px rgba(232, 182, 76, 0.45); }
+.btn-ghost { border-color: var(--line); color: var(--txt); background: rgba(255, 255, 255, 0.04); }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.btn[aria-disabled="true"] { opacity: 0.75; cursor: default; pointer-events: none; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0 0 1rem; list-style: none; }
+.chip { padding: 0.3rem 0.85rem; border-radius: 999px; border: 1px solid var(--line); background: rgba(232, 182, 76, 0.08); font-size: 0.9rem; }
+.chip.alt { background: rgba(125, 99, 214, 0.14); border-color: rgba(125, 99, 214, 0.4); }
+
+.grid { display: grid; gap: 1.5rem; }
+.cols-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.cols-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+
+.prose { max-width: 72ch; }
+.prose h2 { margin-top: 2em; font-size: 1.4rem; }
+.prose ul { padding-left: 1.2rem; }
+.prose li { margin-bottom: 0.4em; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+  .btn:hover { transform: none; }
+}
+
+.shots { align-items: start; justify-items: center; }
+.shots figure { margin: 0; width: fit-content; max-width: 100%; }
+.shots figure img { width: auto; max-width: 100%; }

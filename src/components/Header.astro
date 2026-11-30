@@ -1,0 +1,57 @@
+---
+import { nav, site } from "../data/site";
+import { url } from "../lib";
+const items = nav.filter((i) => i.href !== "/#contacto" || site.email);
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const current = (href: string) => {
+  const h = url(href).replace(/\/$/, "") || "/";
+  return !href.includes("#") && path === h;
+};
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={url("/")} aria-label={`${site.name} — inicio`}>
+      <img src={url("/icon-512.png")} alt="" width="44" height="44" />
+      <span>Estudio <b>Zimapanio</b></span>
+    </a>
+    <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        {items.map((i) => (
+          <li><a href={url(i.href)} aria-current={current(i.href) ? "page" : undefined}>{i.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+<script>
+  const b = document.querySelector<HTMLButtonElement>(".burger");
+  const m = document.getElementById("menu");
+  b?.addEventListener("click", () => {
+    const open = m!.classList.toggle("open");
+    b.setAttribute("aria-expanded", String(open));
+  });
+  m?.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).tagName === "A") { m.classList.remove("open"); b?.setAttribute("aria-expanded", "false"); }
+  });
+</script>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(9, 12, 26, 0.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 4.2rem; gap: 1rem; }
+  .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--txt); font-family: var(--font-title); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.95rem; }
+  .brand b { color: var(--gold-2); }
+  nav ul { display: flex; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  nav a { display: block; padding: 0.5rem 0.9rem; border-radius: 999px; text-decoration: none; color: var(--txt-dim); font-weight: 700; font-size: 0.95rem; }
+  nav a:hover, nav a[aria-current="page"] { color: #fff; background: rgba(232, 182, 76, 0.12); }
+  .burger { display: none; background: none; border: 1px solid var(--line); border-radius: 10px; width: 44px; height: 44px; padding: 0; cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+  .burger span { width: 20px; height: 2px; background: var(--gold-2); border-radius: 2px; }
+  @media (max-width: 720px) {
+    .burger { display: flex; }
+    nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: rgba(9, 12, 26, 0.97); border-bottom: 1px solid var(--line); padding: 0.6rem 1.25rem 1rem; }
+    nav.open { display: block; }
+    nav ul { flex-direction: column; }
+    nav a { padding: 0.8rem 0.5rem; }
+  }
+</style>

@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../lib";
+---
+<Base title="Página no encontrada">
+  <section class="section">
+    <div class="wrap box">
+      <p class="eyebrow center">Error 404</p>
+      <h1>Este camino no lleva a ningún lado</h1>
+      <p class="lead">La página que buscas no existe o se mudó de fortaleza.</p>
+      <a class="btn btn-primary" href={url("/")}>Volver al inicio</a>
+    </div>
+  </section>
+</Base>
+<style>.box { text-align: center; display: flex; flex-direction: column; align-items: center; }</style>

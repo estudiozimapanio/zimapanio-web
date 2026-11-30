@@ -1,0 +1,29 @@
+---
+import { site } from "../data/site";
+import { url } from "../lib";
+const year = new Date().getFullYear();
+const social = Object.entries(site.social);
+---
+<footer class="site-footer">
+  <div class="wrap inner">
+    <div>
+      <p class="name">Estudio Zimapanio</p>
+      <p class="muted small">{site.tagline}. Hecho en México.</p>
+    </div>
+    <ul class="links">
+      <li><a href={url("/quiz-generals")}>Quiz Generals</a></li>
+      <li><a href={url("/privacidad")}>Aviso de privacidad</a></li>
+      {site.email && <li><a href={`mailto:${site.email}`}>{site.email}</a></li>}
+      {social.map(([k, v]) => <li><a href={v} rel="noopener" target="_blank">{k[0].toUpperCase() + k.slice(1)}</a></li>)}
+    </ul>
+  </div>
+  <p class="wrap copy muted small">© {year} Estudio Zimapanio. Todos los derechos reservados.</p>
+</footer>
+<style>
+  .site-footer { border-top: 1px solid var(--line); background: rgba(0, 0, 0, 0.25); padding: 2.5rem 0 1.5rem; margin-top: 3rem; }
+  .inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; }
+  .name { font-family: var(--font-title); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-2); margin: 0; }
+  .links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; align-items: center; }
+  .small { font-size: 0.9rem; margin: 0.3rem 0 0; }
+  .copy { margin-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.06); padding-top: 1rem; }
+</style>

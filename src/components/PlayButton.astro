@@ -1,0 +1,16 @@
+---
+import { site } from "../data/site";
+interface Props { class?: string }
+const live = Boolean(site.playStoreUrl);
+---
+{live ? (
+  <a class:list={["btn btn-primary", Astro.props.class]} href={site.playStoreUrl} rel="noopener">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.5v19a1 1 0 0 0 1.5.9L21 12 5.5 1.6A1 1 0 0 0 4 2.5Z"/></svg>
+    Disponible en Google Play
+  </a>
+) : (
+  <span class:list={["btn btn-ghost", Astro.props.class]} aria-disabled="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.5v19a1 1 0 0 0 1.5.9L21 12 5.5 1.6A1 1 0 0 0 4 2.5Z"/></svg>
+    Próximamente en Google Play
+  </span>
+)}

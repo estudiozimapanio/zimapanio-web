@@ -5,7 +5,7 @@ export const site = {
   description:
     "Estudio mexicano de videojuegos. Hacemos juegos que entretienen de verdad y dejan al jugador mejor de como lo encontraron.",
   // Deja vacío ("") lo que aún no exista: el sitio oculta el botón o muestra "Próximamente".
-  email: "", // p. ej. "hola@zimapanio.com"
+  email: "estudio.zimapanio@gmail.com",
   playStoreUrl: "", // URL de Quiz Generals en Google Play cuando esté publicada
   social: {
     // youtube: "https://youtube.com/@...",

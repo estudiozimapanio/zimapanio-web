@@ -2,15 +2,18 @@
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import PlayButton from "../components/PlayButton.astro";
+import TelefonoJuego from "../components/TelefonoJuego.astro";
+import PantallaTelefono from "../components/PantallaTelefono.astro";
+import Tropas from "../components/Tropas.astro";
 import { site, quizGenerals as qg } from "../data/site";
 import { url } from "../lib";
 import banner from "../assets/banner.png";
 import proposito from "../assets/juegos-con-proposito.png";
 import aprende from "../assets/aprende.png";
 import descubre from "../assets/descubre.png";
-import portada from "../assets/qg-portada.png";
-import cap1 from "../assets/qg-captura1.jpg";
-import cap2 from "../assets/qg-captura2.jpg";
+import entrenar from "../assets/qg-entrenar.jpg";
+import ciudad from "../assets/qg-ciudad.jpg";
+import batalla from "../assets/qg-batalla.jpg";
 import valores from "../assets/valores.png";
 ---
 <Base>
@@ -59,9 +62,7 @@ import valores from "../assets/valores.png";
   <section class="section alt" id="quiz-generals">
     <div class="wrap">
       <div class="grid cols-2 feature">
-        <a href={url("/quiz-generals")} class="art card" aria-label="Ver Quiz Generals">
-          <Image src={portada} alt="Portada de Quiz Generals: una fortaleza sobre las nubes con estandartes de ciencia, lectura, matemáticas y astronomía" widths={[600, 900, 1200]} sizes="(min-width: 900px) 560px, 100vw" format="webp" />
-        </a>
+        <TelefonoJuego />
         <div>
           <p class="eyebrow">Nuestro primer juego</p>
           <h2>Quiz Generals</h2>
@@ -74,15 +75,17 @@ import valores from "../assets/valores.png";
             <li class="chip alt">Compras únicas</li>
             <li class="chip alt">Android</li>
           </ul>
+          <Tropas compacto />
           <div class="cta">
             <a class="btn btn-primary" href={url("/quiz-generals")}>Ver el juego</a>
             <PlayButton />
           </div>
         </div>
       </div>
-      <div class="grid cols-2 shots">
-        <figure class="card"><Image src={cap1} alt="Captura de Quiz Generals: elefantes de guerra y catapultas asaltan una muralla" width={440} format="webp" /></figure>
-        <figure class="card"><Image src={cap2} alt="Captura de Quiz Generals: una fortaleza amurallada con torres y tropas" width={540} format="webp" /></figure>
+      <div class="grid cols-3 pantallas">
+        <PantallaTelefono src={entrenar} titulo="Responde" texto="Cada acierto entrena una tropa de esa materia." alt="Pregunta de Historia de México en la pantalla de Entrenar: «Los Niños Héroes defendieron Chapultepec contra Francia», verdadero o falso" />
+        <PantallaTelefono src={ciudad} titulo="Construye" texto="Tus institutos son tu ciudad y tu cuartel." alt="La ciudad del jugador: institutos de cada materia dentro de una muralla, en un valle con río y cascada" />
+        <PantallaTelefono src={batalla} titulo="Conquista" texto="Gana en campo abierto y luego asalta la ciudad." alt="Batalla: tropas con casaca roja, drones y un guerrero águila atacan una ciudad rodeada de fosos" />
       </div>
     </div>
   </section>
@@ -120,7 +123,7 @@ import valores from "../assets/valores.png";
       <div class="wrap center-block">
         <p class="eyebrow center">Contacto</p>
         <h2>Hablemos</h2>
-        <p class="lead">Prensa, colaboraciones, escuelas o simplemente saludar.</p>
+        <p class="lead">Prensa, colaboraciones o escuelas.</p>
         <a class="btn btn-ghost" href={`mailto:${site.email}`}>{site.email}</a>
       </div>
     </section>
@@ -151,13 +154,9 @@ import valores from "../assets/valores.png";
   .pillar .body { padding: 1.3rem 1.5rem 1.5rem; }
   .pillar p { margin: 0; }
   .feature { align-items: center; gap: 2.5rem; }
-  .art { display: block; }
-  .art img { width: 100%; transition: transform 0.4s ease; }
-  .art:hover img { transform: scale(1.03); }
-  .shots { margin-top: 2.5rem; }
+  .pantallas { margin-top: 4rem; }
   .school { padding: clamp(1.5rem, 4vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
   .school > div { flex: 1 1 360px; }
   .school .lead { margin: 0; }
   .center-block { text-align: center; display: flex; flex-direction: column; align-items: center; }
-  @media (prefers-reduced-motion: reduce) { .art img { transition: none; } .art:hover img { transform: none; } }
 </style>

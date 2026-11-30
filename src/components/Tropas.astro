@@ -1,0 +1,52 @@
+---
+// Tropas de Quiz Generals caminando: tiras de 8 cuadros renderizadas de los modelos low poly del juego
+// (arte/unidades/*.png del juego, a la mitad de tamaño y en WebP). Se animan con CSS, sin GIF ni JavaScript.
+// compacto: solo las figuras, sin tarjetas (para la portada). --k escala la figura sin deformar la tira.
+import { url } from "../lib";
+interface Props { compacto?: boolean }
+const { compacto = false } = Astro.props;
+const tropas = [
+  { id: "gargola", nombre: "Gárgola geométrica", clase: "Tanque", materia: "Matemáticas", w: 153.5, h: 124, tira: 1228, ms: 900 },
+  { id: "aguila", nombre: "Guerrero águila", clase: "Asaltante", materia: "Historia de México", w: 158.5, h: 116, tira: 1268, ms: 800 },
+  { id: "redcoat", nombre: "Redcoat", clase: "Tirador", materia: "Inglés", w: 150, h: 145, tira: 1200, ms: 900 },
+];
+const estilo = (t: (typeof tropas)[number]) =>
+  `--w:${t.w}px;--h:${t.h}px;--tira:${t.tira}px;--dur:${t.ms}ms;background-image:url(${url(`/tropas/${t.id}.webp`)})`;
+---
+{compacto ? (
+  <div class="desfile" aria-label="Tropas de Quiz Generals caminando">
+    {tropas.map((t) => <div class="figura" style={estilo(t)} role="img" aria-label={`${t.nombre} caminando`}></div>)}
+  </div>
+) : (
+  <ul class="grid tropas">
+    {tropas.map((t) => (
+      <li class="card tropa">
+        <div class="suelo"><div class="figura" style={estilo(t)} role="img" aria-label={`${t.nombre} caminando`}></div></div>
+        <h3>{t.nombre}</h3>
+        <p class="muted">{t.clase} · {t.materia}</p>
+      </li>
+    ))}
+  </ul>
+)}
+<style>
+  .figura {
+    --k: 1;
+    width: calc(var(--w) * var(--k));
+    height: calc(var(--h) * var(--k));
+    background-repeat: no-repeat;
+    background-size: calc(var(--tira) * var(--k)) calc(var(--h) * var(--k));
+    animation: paso var(--dur) steps(8) infinite;
+  }
+  @keyframes paso { to { background-position: calc(-1 * var(--tira) * var(--k)) 0; } }
+  @media (prefers-reduced-motion: reduce) { .figura { animation: none; } }
+
+  .desfile { display: flex; align-items: flex-end; gap: 1rem; margin: 0.5rem 0 1.2rem; }
+  .desfile .figura { --k: 0.72; }
+  @media (max-width: 420px) { .desfile { gap: 0.4rem; } .desfile .figura { --k: 0.56; } }
+
+  .tropas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); list-style: none; padding: 0; margin: 0; }
+  .tropa { padding: 1.4rem 1.4rem 1.2rem; display: flex; flex-direction: column; }
+  .suelo { height: 160px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--line); margin-bottom: 1rem; padding-bottom: 0.4rem; }
+  .tropa h3 { margin-bottom: 0.2em; color: var(--gold-2); }
+  .tropa p { margin: 0; }
+</style>

@@ -85,6 +85,12 @@ p { margin: 0 0 1em; }
 
 .grid { display: grid; gap: 1.5rem; }
 .cols-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.cols-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+/* Capturas en teléfono: en pantallas chicas se deslizan de lado en vez de apilarse. */
+@media (max-width: 720px) {
+  .pantallas { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1.2rem; padding: 0.5rem 0 1.2rem; scrollbar-color: var(--line) transparent; }
+  .pantallas > * { flex: 0 0 auto; scroll-snap-align: center; }
+}
 .cols-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
 
 .prose { max-width: 72ch; }
@@ -98,6 +104,3 @@ p { margin: 0 0 1em; }
   .btn:hover { transform: none; }
 }
 
-.shots { align-items: start; justify-items: center; }
-.shots figure { margin: 0; width: fit-content; max-width: 100%; }
-.shots figure img { width: auto; max-width: 100%; }
